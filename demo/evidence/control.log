@@ -1,0 +1,148 @@
+Linux amd64 image python:3.12.16-slim-bookworm@sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d
+pytest 47eb5888f2bed0fe3c3d0820bf132110147fd2d0, pytest-xdist f7c43704d4f80817ae4fd471ede31efd322df3a0 plus the source-only diff of #1388
+ src/xdist/dsession.py            |  7 +++++--
+ src/xdist/remote.py              |  7 +++++--
+ src/xdist/scheduler/each.py      |  5 ++++-
+ src/xdist/scheduler/load.py      |  5 ++++-
+ src/xdist/scheduler/loadgroup.py | 17 +++++++++++++++++
+ src/xdist/scheduler/loadscope.py |  5 ++++-
+ src/xdist/scheduler/protocol.py  |  1 +
+ src/xdist/scheduler/worksteal.py |  5 ++++-
+ src/xdist/workermanage.py        |  7 ++++++-
+ 9 files changed, 50 insertions(+), 9 deletions(-)
+60b9bfa9d6722f17dab637dfa316c0b25e381e2822338bd3f6d1ff65bb2c0065  consumer/testing/acceptance_test.py
+adbe53066b5b64688c280faf3f57fb3dba40cbbd02bcfdfdd7ecc8604e033d83  consumer/demo/1388-src.patch
+Collecting execnet==2.1.2 (from -r /source/requirements.txt (line 1))
+  Downloading execnet-2.1.2-py3-none-any.whl (40 kB)
+Collecting iniconfig==2.3.0 (from -r /source/requirements.txt (line 2))
+  Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Collecting packaging==26.0 (from -r /source/requirements.txt (line 3))
+  Downloading packaging-26.0-py3-none-any.whl (74 kB)
+Collecting pluggy==1.6.0 (from -r /source/requirements.txt (line 4))
+  Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Collecting pygments==2.20.0 (from -r /source/requirements.txt (line 5))
+  Downloading pygments-2.20.0-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 2.6 MB/s eta 0:00:00
+Collecting pytest==9.1.1 (from -r /source/requirements.txt (line 6))
+  Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Collecting setuptools==82.0.1 (from -r /source/requirements.txt (line 7))
+  Downloading setuptools-82.0.1-py3-none-any.whl (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 2.9 MB/s eta 0:00:00
+Collecting setuptools-scm==9.2.2 (from -r /source/requirements.txt (line 8))
+  Downloading setuptools_scm-9.2.2-py3-none-any.whl (62 kB)
+Collecting wheel==0.46.3 (from -r /source/requirements.txt (line 9))
+  Downloading wheel-0.46.3-py3-none-any.whl (30 kB)
+Saved /wheels/execnet-2.1.2-py3-none-any.whl
+Saved /wheels/iniconfig-2.3.0-py3-none-any.whl
+Saved /wheels/packaging-26.0-py3-none-any.whl
+Saved /wheels/pluggy-1.6.0-py3-none-any.whl
+Saved /wheels/pygments-2.20.0-py3-none-any.whl
+Saved /wheels/pytest-9.1.1-py3-none-any.whl
+Saved /wheels/setuptools-82.0.1-py3-none-any.whl
+Saved /wheels/setuptools_scm-9.2.2-py3-none-any.whl
+Saved /wheels/wheel-0.46.3-py3-none-any.whl
+Successfully downloaded execnet iniconfig packaging pluggy pygments pytest setuptools setuptools-scm wheel
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /work/pytest
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pytest
+  Building wheel for pytest (pyproject.toml): started
+  Building wheel for pytest (pyproject.toml): finished with status 'done'
+  Created wheel for pytest: filename=pytest-9.2.0.dev284+g431f3e1f5-py3-none-any.whl size=405384 sha256=37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362
+  Stored in directory: /tmp/pip-ephem-wheel-cache-o_8fekmx/wheels/c1/18/28/82900dfa7df9bcf5e75b7fa893970a611758900d30c08fcf69
+Successfully built pytest
+output/change.whl: OK
+pytest -s --assert=plain --runpytest=subprocess testing/acceptance_test.py::TestGroupScope::test_by_module
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /opt/commitkin/wheels/execnet-2.1.2-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 1))
+Processing /opt/commitkin/wheels/iniconfig-2.3.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 2))
+Processing /opt/commitkin/wheels/packaging-26.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 3))
+Processing /opt/commitkin/wheels/pluggy-1.6.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 4))
+Processing /opt/commitkin/wheels/pygments-2.20.0-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 5))
+Processing /opt/commitkin/wheels/pytest-9.1.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 6))
+Processing /opt/commitkin/wheels/setuptools-82.0.1-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 7))
+Processing /opt/commitkin/wheels/setuptools_scm-9.2.2-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 8))
+Processing /opt/commitkin/wheels/wheel-0.46.3-py3-none-any.whl (from -r /tmp/commitkin-pins.txt (line 9))
+Installing collected packages: setuptools, pygments, pluggy, packaging, iniconfig, execnet, wheel, setuptools-scm, pytest
+Successfully installed execnet-2.1.2 iniconfig-2.3.0 packaging-26.0 pluggy-1.6.0 pygments-2.20.0 pytest-9.1.1 setuptools-82.0.1 setuptools-scm-9.2.2 wheel-0.46.3
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /work/consumer
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pytest-xdist
+  Building wheel for pytest-xdist (pyproject.toml): started
+  Building wheel for pytest-xdist (pyproject.toml): finished with status 'done'
+  Created wheel for pytest-xdist: filename=pytest_xdist-3.8.1.dev96+geba6a4475-py3-none-any.whl size=49323 sha256=d93275bddf104c9bb4787633ee806f677c2f9603c67a6e4c8d5c2f694106f82a
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ou_gc_ii/wheels/30/40/21/7f5ff979053da4b2aa35d8f8344488f78bce60218eeb50c655
+Successfully built pytest-xdist
+Installing collected packages: pytest-xdist
+Successfully installed pytest-xdist-3.8.1.dev96+geba6a4475
+Looking in links: /opt/commitkin/wheels, /opt/commitkin/wheels
+Processing /tmp/tmppcd7u2yd/pytest-9.2.0.dev284+g431f3e1f5-py3-none-any.whl
+Installing collected packages: pytest
+  Attempting uninstall: pytest
+    Found existing installation: pytest 9.1.1
+    Uninstalling pytest-9.1.1:
+      Successfully uninstalled pytest-9.1.1
+Successfully installed pytest-9.2.0.dev284+g431f3e1f5
+No broken requirements found.
+COMMITKIN_PACKAGE {"installed": "37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362", "artifact": "37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362", "dependencies": "805b428966dc29c88af798e25c5fd827f0328059198bff08bdc7c857908c22e0"}
+COMMITKIN_TEST_START
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0.dev284+g431f3e1f5, pluggy-1.6.0
+rootdir: /work/consumer
+configfile: pyproject.toml
+plugins: xdist-3.8.1.dev96+geba6a4475
+collected 1 item
+
+testing/acceptance_test.py running: /tmp/commitkin-venv/bin/python -mpytest --basetemp=/tmp/pytest-of-root/pytest-0/test_by_module0/runpytest-0 -n2 --dist=loadgroup -v --basetemp=/tmp/pytest-of-root/pytest-0/basetemp
+     in: /tmp/pytest-of-root/pytest-0/test_by_module0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0.dev284+g431f3e1f5, pluggy-1.6.0 -- /tmp/commitkin-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/pytest-of-root/pytest-0/test_by_module0
+plugins: xdist-3.8.1.dev96+geba6a4475
+created: 2/2 workers
+2 workers [10 items]
+
+scheduling tests via LoadGroupScheduling
+
+test_a.py::TestA::test[0]
+[gw0] [ 10%] PASSED test_a.py::TestA::test[0]
+test_a.py::TestA::test[1]
+[gw0] [ 20%] PASSED test_a.py::TestA::test[1]
+test_a.py::TestA::test[2]
+[gw0] [ 30%] PASSED test_a.py::TestA::test[2]
+test_a.py::TestA::test[3]
+[gw0] [ 40%] PASSED test_a.py::TestA::test[3]
+test_a.py::TestA::test[4]
+[gw0] [ 50%] PASSED test_a.py::TestA::test[4]
+test_b.py::TestA::test[0]
+[gw0] [ 60%] PASSED test_b.py::TestA::test[0]
+test_b.py::TestA::test[1]
+[gw0] [ 70%] PASSED test_b.py::TestA::test[1]
+test_b.py::TestA::test[2]
+[gw0] [ 80%] PASSED test_b.py::TestA::test[2]
+test_b.py::TestA::test[3]
+[gw0] [ 90%] PASSED test_b.py::TestA::test[3]
+test_b.py::TestA::test[4]
+[gw0] [100%] PASSED test_b.py::TestA::test[4]
+
+============================== 10 passed in 0.50s ==============================
+.REPLAY_IMPORT {"role": "acceptance", "pid": 38, "python": "/tmp/commitkin-venv/bin/python", "version": "3.12.16", "sha256": "37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362", "pytest": "9.2.0.dev284+g431f3e1f5", "path": "/tmp/commitkin-venv/lib/python3.12/site-packages/pytest/__init__.py", "nodes": "/tmp/commitkin-venv/lib/python3.12/site-packages/_pytest/nodes.py", "xdist": "3.8.1.dev96+geba6a4475", "plugin": "/tmp/commitkin-venv/lib/python3.12/site-packages/xdist/__init__.py"}
+REPLAY_IMPORT {"role": "controller", "pid": 39, "python": "/tmp/commitkin-venv/bin/python", "version": "3.12.16", "sha256": "37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362", "pytest": "9.2.0.dev284+g431f3e1f5", "path": "/tmp/commitkin-venv/lib/python3.12/site-packages/pytest/__init__.py", "nodes": "/tmp/commitkin-venv/lib/python3.12/site-packages/_pytest/nodes.py", "xdist": "3.8.1.dev96+geba6a4475", "plugin": "/tmp/commitkin-venv/lib/python3.12/site-packages/xdist/__init__.py"}
+REPLAY_IMPORT {"role": "gw0", "pid": 40, "python": "/tmp/commitkin-venv/bin/python", "version": "3.12.16", "sha256": "37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362", "pytest": "9.2.0.dev284+g431f3e1f5", "path": "/tmp/commitkin-venv/lib/python3.12/site-packages/pytest/__init__.py", "nodes": "/tmp/commitkin-venv/lib/python3.12/site-packages/_pytest/nodes.py", "xdist": "3.8.1.dev96+geba6a4475", "plugin": "/tmp/commitkin-venv/lib/python3.12/site-packages/xdist/__init__.py"}
+REPLAY_IMPORT {"role": "gw1", "pid": 43, "python": "/tmp/commitkin-venv/bin/python", "version": "3.12.16", "sha256": "37fa3c5df0c555fadad18d28291ade0283d12ae3643773b92e60ed67d79e2362", "pytest": "9.2.0.dev284+g431f3e1f5", "path": "/tmp/commitkin-venv/lib/python3.12/site-packages/pytest/__init__.py", "nodes": "/tmp/commitkin-venv/lib/python3.12/site-packages/_pytest/nodes.py", "xdist": "3.8.1.dev96+geba6a4475", "plugin": "/tmp/commitkin-venv/lib/python3.12/site-packages/xdist/__init__.py"}
+
+
+============================== 1 passed in 0.91s ===============================
+COMMITKIN_RESULTS {"passed": 1, "failures": []}
